@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Production builds
+dist/
+dist-electron/
+release/
+build/
+coverage/
+
+# Large binaries (GitHub blocks files > 100MB)
+*.exe
+*.blockmap
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment variables
+.env*
+!.env.example
+
+# AI Studio & Local Cache
+.aistudio/
+.cyberaware/

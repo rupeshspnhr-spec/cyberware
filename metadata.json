@@ -1,0 +1,6 @@
+{
+  "name": "CyberAware",
+  "description": "A cybersecurity awareness and prevention platform helping users identify suspicious messages, examine risky URLs, learn about online threats, and access official Indian cybercrime reporting resources.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
