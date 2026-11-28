@@ -4,6 +4,7 @@ import {
   AlertCircle,
   CheckCircle2,
   Download,
+  ExternalLink,
   Laptop,
   ShieldCheck,
   UserCheck,
@@ -17,9 +18,29 @@ interface DownloadWindowsButtonProps {
 }
 
 export const INSTALLER_FILENAME = 'CyberAware-Setup-1.0.0.exe';
-export const INSTALLER_DOWNLOAD_URL = `./downloads/${INSTALLER_FILENAME}`;
 export const APP_VERSION = 'v1.0.0';
 export const INSTALLER_SIZE = '~134 MB';
+export const GITHUB_REPO = 'rupeshspnhr-spec/cyberware';
+export const GITHUB_REPO_URL = `https://github.com/${GITHUB_REPO}`;
+export const GITHUB_RELEASE_DOWNLOAD_URL = `${GITHUB_REPO_URL}/releases/download/${APP_VERSION}/${INSTALLER_FILENAME}`;
+export const GITHUB_RELEASES_PAGE_URL = `${GITHUB_REPO_URL}/releases`;
+
+/**
+ * Returns the correct installer download URL depending on runtime environment:
+ * - Localhost dev server: uses local downloads directory
+ * - Production GitHub Pages / live web: uses official GitHub Releases CDN direct link
+ */
+export function getInstallerDownloadUrl(): string {
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0') {
+      return `./downloads/${INSTALLER_FILENAME}`;
+    }
+  }
+  return GITHUB_RELEASE_DOWNLOAD_URL;
+}
+
+export const INSTALLER_DOWNLOAD_URL = GITHUB_RELEASE_DOWNLOAD_URL;
 
 export function DownloadWindowsButton({
   variant = 'navbar',
@@ -55,9 +76,12 @@ export function DownloadWindowsButton({
   }, [modalOpen]);
 
   const triggerInstallerDownload = () => {
+    const url = getInstallerDownloadUrl();
     const link = document.createElement('a');
-    link.href = INSTALLER_DOWNLOAD_URL;
+    link.href = url;
     link.setAttribute('download', INSTALLER_FILENAME);
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener noreferrer');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -131,6 +155,18 @@ export function DownloadWindowsButton({
                 File: <code className="font-mono font-semibold text-emerald-200">{INSTALLER_FILENAME}</code>
               </span>
               <span>Size: <strong className="font-mono text-emerald-200">{INSTALLER_SIZE}</strong></span>
+              <span>Delivery: <strong className="font-mono text-emerald-200">Official GitHub CDN</strong></span>
+            </div>
+            <div className="mt-2.5 pt-2.5 border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#CBD5E1]">
+              <span>If your download didn&apos;t start automatically:</span>
+              <a
+                href={getInstallerDownloadUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-emerald-300 underline hover:text-emerald-200"
+              >
+                Click here to start download
+              </a>
             </div>
           </div>
 
@@ -249,15 +285,27 @@ export function DownloadWindowsButton({
         </div>
 
         {/* Footer Actions (Sticky at bottom of dialog) */}
-        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[#212B38] p-4 sm:p-5">
-          <button
-            type="button"
-            onClick={triggerInstallerDownload}
-            className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-[#06110D] transition-colors hover:bg-emerald-400 active:scale-95 shadow-sm"
-          >
-            <Download className="h-3.5 w-3.5" />
-            <span>Re-Download Installer (.exe)</span>
-          </button>
+        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[#212B38] p-4 sm:p-5 flex-wrap">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={triggerInstallerDownload}
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-[#06110D] transition-colors hover:bg-emerald-400 active:scale-95 shadow-sm"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Download Installer (.exe)</span>
+            </button>
+
+            <a
+              href={GITHUB_RELEASES_PAGE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#2F3D4F] bg-[#161D26] px-3.5 py-2.5 text-xs font-medium text-[#CBD5E1] transition-colors hover:bg-[#1E2734] hover:text-[#EEF2F6]"
+            >
+              <ExternalLink className="h-3.5 w-3.5 text-emerald-400" />
+              <span>GitHub Releases</span>
+            </a>
+          </div>
 
           <button
             type="button"

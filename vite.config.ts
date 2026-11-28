@@ -8,7 +8,7 @@ import { defineConfig } from 'vite';
 export default defineConfig(() => {
   const isDesktop = process.env.ELECTRON_BUILD === 'true';
   return {
-    base: isDesktop ? './' : '/cyberaware/',
+    base: isDesktop ? './' : '/cyberware/',
     plugins: [
       react(),
       tailwindcss(),

@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "CyberAware — Cybercrime Awareness & Prevention Desktop Platform",
   "author": "CyberAware DSCE Team",
-  "homepage": "https://rupeshspnhr-spec.github.io/cyberaware",
+  "homepage": "https://rupeshspnhr-spec.github.io/cyberware",
   "private": true,
   "main": "electron/main.cjs",
   "type": "module",
