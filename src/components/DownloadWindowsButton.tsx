@@ -326,11 +326,11 @@ export function DownloadWindowsButton({
           type="button"
           onClick={handleClick}
           title="Download CyberAware Windows Desktop App"
-          className={`inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-400 transition-all duration-150 hover:border-emerald-500/50 hover:bg-emerald-500/20 active:scale-95 shadow-xs ${className}`}
+          className={`hidden md:inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-emerald-400 transition-all duration-150 hover:border-emerald-500/50 hover:bg-emerald-500/20 active:scale-95 shadow-xs shrink-0 ${className}`}
         >
           <Laptop className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
-          <span className="hidden sm:inline">Download CyberAware for Windows</span>
-          <span className="sm:hidden">Download Windows App</span>
+          <span className="hidden 2xl:inline">Download CyberAware for Windows</span>
+          <span className="hidden md:inline 2xl:hidden">Download Windows App</span>
         </button>
       )}
 

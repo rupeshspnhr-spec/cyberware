@@ -156,20 +156,20 @@ export function Navbar({
   }, [paletteOpen, profileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-[#212B38] bg-[#090C10]/95 backdrop-blur-md transition-colors duration-200">
-      <div className="mx-auto flex h-full max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 h-16 w-full border-b border-[#212B38] bg-[#090C10]/95 backdrop-blur-md transition-colors duration-200">
+      <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 md:px-6 lg:px-6 xl:px-8">
         {/* Brand Wordmark & Academic Tag */}
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="group inline-flex shrink-0 items-center gap-3 whitespace-nowrap text-left transition-transform duration-150 active:scale-95"
+          className="group inline-flex shrink-0 items-center gap-2.5 sm:gap-3 whitespace-nowrap text-left transition-transform duration-150 active:scale-95"
           aria-label="CyberAware Home"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 transition-colors group-hover:bg-emerald-500/20 group-hover:border-emerald-500/60 shadow-xs">
-            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+          <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 transition-colors group-hover:bg-emerald-500/20 group-hover:border-emerald-500/60 shadow-xs shrink-0">
+            <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
           </span>
           <div className="flex flex-col">
-            <span className="font-display text-[17px] font-bold tracking-tight text-[#EEF2F6] transition-colors group-hover:text-emerald-500">
+            <span className="font-display text-[15px] sm:text-[17px] font-bold tracking-tight text-[#EEF2F6] transition-colors group-hover:text-emerald-500">
               CyberAware
             </span>
             <span className="hidden text-[10px] font-medium tracking-wider uppercase text-[#8B98AA] sm:block">
@@ -181,7 +181,7 @@ export function Navbar({
         {/* Primary Desktop Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 lg:flex"
+          className="hidden items-center gap-2.5 xl:gap-3.5 2xl:gap-5 xl:flex"
         >
           {navLinks.map((item) => {
             const isActive = activePage === item.id;
@@ -191,7 +191,7 @@ export function Navbar({
                 type="button"
                 onClick={() => handleNav(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative shrink-0 whitespace-nowrap py-1.5 text-sm font-medium transition-colors duration-150 ${
+                className={`relative shrink-0 whitespace-nowrap py-1.5 text-xs xl:text-[13px] 2xl:text-sm font-medium transition-colors duration-150 ${
                   isActive
                     ? 'text-[#EEF2F6]'
                     : 'text-[#9AA7B8] hover:text-[#EEF2F6]'
@@ -216,18 +216,18 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Action Controls: Download Windows App + Auth + Theme + Emergency + Mobile Menu */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        {/* Action Controls: Download Windows App + Auth + Theme + Mobile Menu + Emergency */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:gap-2.5">
           {/* Download CyberAware for Windows Button (Visible only on Website, hidden in Desktop App) */}
           <DownloadWindowsButton variant="navbar" />
 
           {/* Sign In button or Profile Pill */}
           {user ? (
-            <div className="relative" ref={profileRef}>
+            <div className="relative shrink-0" ref={profileRef}>
               <button
                 type="button"
                 onClick={() => setProfileOpen((prev) => !prev)}
-                className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#212B38] bg-[#10151C] px-2.5 text-xs font-semibold text-[#EEF2F6] shadow-xs transition-all hover:border-emerald-500/50 hover:bg-[#161D26] active:scale-95"
+                className="inline-flex h-8 sm:h-9 items-center gap-1.5 sm:gap-2 rounded-lg border border-[#212B38] bg-[#10151C] px-2 sm:px-2.5 text-xs font-semibold text-[#EEF2F6] shadow-xs transition-all hover:border-emerald-500/50 hover:bg-[#161D26] active:scale-95"
                 aria-label="User account menu"
                 aria-expanded={profileOpen}
               >
@@ -240,7 +240,7 @@ export function Navbar({
                     />
                   )}
                 </span>
-                <span className="max-w-[100px] truncate hidden sm:inline">
+                <span className="max-w-[70px] sm:max-w-[90px] xl:max-w-[110px] truncate hidden sm:inline">
                   {user.name.split(' ')[0]}
                 </span>
               </button>
@@ -301,7 +301,7 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 text-xs font-semibold text-emerald-500 shadow-xs transition-all hover:bg-emerald-500/20 hover:border-emerald-500/60 active:scale-95 sm:text-sm"
+              className="hidden sm:inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 sm:px-3 text-xs font-semibold text-emerald-500 shadow-xs transition-all hover:bg-emerald-500/20 hover:border-emerald-500/60 active:scale-95 shrink-0"
             >
               <User className="h-3.5 w-3.5" />
               <span>Sign In</span>
@@ -312,23 +312,23 @@ export function Navbar({
           <button
             type="button"
             onClick={toggleMode}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#212B38] bg-[#10151C] text-[#EEF2F6] shadow-xs transition-all duration-150 hover:border-[#2F3D4F] hover:bg-[#161D26] active:scale-95"
+            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#212B38] bg-[#10151C] text-[#EEF2F6] shadow-xs transition-all duration-150 hover:border-[#2F3D4F] hover:bg-[#161D26] active:scale-95 shrink-0"
             aria-label={`Switch to ${theme.mode === 'dark' ? 'light' : 'dark'} mode`}
             title={`Current: ${theme.mode === 'dark' ? 'Dark' : 'Light'} Mode. Click to switch.`}
           >
             {theme.mode === 'dark' ? (
-              <Sun className="h-4 w-4 text-amber-400 transition-transform duration-200 hover:rotate-45" />
+              <Sun className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-400 transition-transform duration-200 hover:rotate-45" />
             ) : (
-              <Moon className="h-4 w-4 text-indigo-500 transition-transform duration-200 hover:-rotate-12" />
+              <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-indigo-500 transition-transform duration-200 hover:-rotate-12" />
             )}
           </button>
 
           {/* Background Palette Selector Popover */}
-          <div className="relative" ref={paletteRef}>
+          <div className="relative shrink-0 hidden sm:block" ref={paletteRef}>
             <button
               type="button"
               onClick={() => setPaletteOpen((prev) => !prev)}
-              className={`inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#212B38] bg-[#10151C] px-2.5 text-xs font-medium text-[#EEF2F6] shadow-xs transition-all duration-150 hover:border-[#2F3D4F] hover:bg-[#161D26] active:scale-95 ${
+              className={`inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg border border-[#212B38] bg-[#10151C] px-2 sm:px-2.5 text-xs font-medium text-[#EEF2F6] shadow-xs transition-all duration-150 hover:border-[#2F3D4F] hover:bg-[#161D26] active:scale-95 ${
                 paletteOpen ? 'border-emerald-500/50 ring-2 ring-emerald-500/20' : ''
               }`}
               aria-label="Background style options"
@@ -336,7 +336,7 @@ export function Navbar({
               aria-expanded={paletteOpen}
             >
               <Palette className="h-3.5 w-3.5 text-[#9AA7B8]" />
-              <span className="hidden sm:inline">Theme</span>
+              <span className="hidden md:inline">Theme</span>
             </button>
 
             {paletteOpen && (
@@ -397,33 +397,35 @@ export function Navbar({
             )}
           </div>
 
-          {/* Emergency 1930 Helpline Button */}
-          <button
-            type="button"
-            onClick={() => handleNav('emergency')}
-            className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-150 sm:text-sm active:scale-95 ${
-              activePage === 'emergency'
-                ? 'border border-red-500/60 bg-red-500/20 text-red-300 shadow-sm'
-                : 'border border-red-500/35 bg-red-500/10 text-red-300 hover:bg-red-500/20 hover:border-red-500/50'
-            }`}
-          >
-            <PhoneCall className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
-            <span>Emergency 1930</span>
-          </button>
-
-          {/* Mobile Drawer Toggle */}
+          {/* Mobile Drawer Toggle (Shown on screens < xl, placed before Emergency button) */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#212B38] bg-[#10151C] text-[#EEF2F6] transition-colors hover:border-[#2F3D4F] lg:hidden"
+            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#212B38] bg-[#10151C] text-[#EEF2F6] transition-colors hover:border-[#2F3D4F] xl:hidden shrink-0"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             )}
+          </button>
+
+          {/* Emergency 1930 Helpline Button (Guaranteed visible at extreme right across all screen sizes) */}
+          <button
+            type="button"
+            onClick={() => handleNav('emergency')}
+            className={`inline-flex shrink-0 items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-lg px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold transition-all duration-150 active:scale-95 ml-0.5 sm:ml-1 ${
+              activePage === 'emergency'
+                ? 'border border-red-500/60 bg-red-500/20 text-red-300 shadow-sm'
+                : 'border border-red-500/35 bg-red-500/10 text-red-300 hover:bg-red-500/20 hover:border-red-500/50'
+            }`}
+            title="National Cyber Crime Helpline - Call 1930"
+          >
+            <PhoneCall className="h-3.5 w-3.5 text-red-400 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Emergency 1930</span>
+            <span className="sm:hidden">1930</span>
           </button>
         </div>
       </div>
@@ -432,7 +434,7 @@ export function Navbar({
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-b border-[#212B38] bg-[#090C10] px-4 py-4 shadow-2xl lg:hidden"
+          className="border-b border-[#212B38] bg-[#090C10] px-4 py-4 shadow-2xl xl:hidden"
         >
           {/* User Profile info in mobile drawer */}
           <div className="mb-3 border-b border-[#212B38] pb-3 px-1">
